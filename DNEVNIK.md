@@ -39,3 +39,33 @@
 **Otvoreno**
 
 - Vožnja referentnih rješenja na svih 20 karata čeka interpreter.
+
+## Faza 3: editor blokova
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- `EditorModel`: dodavanje, premještanje, pomicanje i brisanje blokova, bez DOM-a, s 18 testova u `tests/editor.test.ts`.
+- `ProgramEditor`: prikaz programa kao ugniježđenih blokova, odabir, tipkovnica i osvjetljavanje bloka koji se izvodi.
+- `blockShape`: oblik bloka s utorom i izbočinom, prema klasi `BlockDrawable`.
+- `drag`: povlačenje mišem i prstom preko Pointer Events.
+- `EditorPanel` i `ConditionDialog`: kartice Glavni i F1, brojač, alati, traka s blokovima i odabir uvjeta.
+- Raspored igre za mobitel i računalo.
+
+**Što sam napisao ja**
+
+- `src/engine/Interpreter.ts`: u izradi.
+
+**Razlika prema Android verziji**
+
+- Strelice gore i dolje uvode blok i u susjedni spremnik. Na Androidu ga samo izvode iz njega.
+
+**Ispravljena greška**
+
+- Odmah nakon povlačenja editor je gutao i klikove s tipkovnice, pa je Delete mogao obrisati krivi blok. Sada se zaustavlja samo klik miša ili prsta.
+
+**Otvoreno**
+
+- Pokretanje složenog programa čeka interpreter i fazu 4.
+- Firefox, Safari i pravi mobitel nisu isprobani.

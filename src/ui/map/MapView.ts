@@ -87,7 +87,7 @@ export class MapView {
     this.level = world.level;
     this.scene = startScene(world);
     this.canvas.setAttribute('aria-label', this.level.title);
-    this.element.style.aspectRatio = `${this.level.width} / ${this.level.height}`;
+    this.element.style.setProperty('--aspect', `${this.level.width} / ${this.level.height}`);
     this.buildTerrain();
     this.draw();
   }

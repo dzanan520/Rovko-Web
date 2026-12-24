@@ -1,0 +1,405 @@
+/* ------------------------------------------------------------ okvir editora */
+
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dusk-raised);
+}
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 10px 4px 14px;
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--dusk-deep);
+}
+.tab {
+  min-height: 32px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bone-dim);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab[aria-pressed='true'] {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.counter {
+  flex: 1;
+  margin: 0;
+  color: var(--bone-dim);
+  font-size: 13px;
+}
+.counter.full {
+  color: var(--sun);
+}
+
+.tools {
+  display: flex;
+  gap: 4px;
+}
+.tools .icon-button {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.tools .danger {
+  color: var(--coral);
+}
+
+.hint {
+  margin: 0;
+  padding: 2px 16px 6px;
+  color: var(--sun);
+  font-size: 13px;
+}
+.hint:empty {
+  padding: 0;
+}
+
+/* ------------------------------------------------------------ radni stol */
+
+.editor {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.desk {
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 10px 16px 28px;
+  /* Točkasta mreža: jedna točka na svakih 18 px. */
+  background: radial-gradient(circle, var(--dusk-line) 1.2px, transparent 1.7px) 0 0 / 18px 18px;
+}
+
+.blocks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blocks > li {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+}
+/* Dijelovi se preklapaju za visinu izbočine, pa ona uđe u utor ispod sebe. */
+.blocks > li + li,
+.blocks > li > * + * {
+  margin-top: -6px;
+}
+.dragged {
+  opacity: 0.35;
+}
+
+.body {
+  border-left: 16px solid var(--block);
+}
+
+/* ------------------------------------------------------------ blok */
+
+.face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.face.simple {
+  min-width: 128px;
+}
+.face.header {
+  min-width: 196px;
+  padding-right: 14px;
+}
+.face.else {
+  min-height: 42px;
+  padding: 0 14px 10px 28px;
+  font-size: 14px;
+}
+.face.footer {
+  min-height: 22px;
+}
+
+.block-button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  gap: 8px;
+  padding: 2px 14px 10px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: inherit;
+}
+.block-button .icon {
+  font-size: 20px;
+}
+.header .block-button {
+  flex: none;
+  padding-right: 8px;
+}
+
+/* Broj ponavljanja ili uvjet. Nevidljivi rub povećava mjesto za prst. */
+.chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip:has(.icon) {
+  padding-right: 6px;
+}
+.chip .icon {
+  font-size: 14px;
+}
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -9px -8px;
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.else .shape {
+  z-index: -1;
+}
+.else {
+  z-index: 0;
+}
+.shape-face {
+  fill: var(--block);
+}
+.shape-edge {
+  fill: color-mix(in srgb, var(--block) 76%, black);
+}
+.shape-outline {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+/* Stanja. Istaknuti blok ide iznad susjeda da mu se vidi cijeli rub. */
+.face.selected,
+.face.running,
+.face.error,
+.face:has(.block-button:focus-visible) {
+  z-index: 1;
+}
+.face.selected .shape-outline {
+  stroke: var(--sun);
+}
+.face.running .shape-face {
+  fill: color-mix(in srgb, var(--block) 55%, white);
+}
+.face.running .shape-edge {
+  fill: color-mix(in srgb, color-mix(in srgb, var(--block) 55%, white) 76%, black);
+}
+.face.running .shape-outline {
+  stroke: var(--bone);
+}
+.face.error .shape-outline {
+  stroke: var(--coral);
+}
+
+.block-button:focus-visible {
+  outline: none;
+}
+.face:has(.block-button:focus-visible) {
+  border-radius: 8px;
+  outline: 3px solid var(--bone);
+  outline-offset: 3px;
+}
+.chip:focus-visible {
+  outline-color: var(--bone);
+}
+
+/* Žuta crta pokazuje kamo će blok pasti. */
+.mark-top::before,
+.mark-bottom::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sun);
+}
+.mark-top::before {
+  top: 0;
+}
+.mark-bottom::before {
+  bottom: 6px;
+}
+
+.placeholder {
+  display: block;
+  min-width: 170px;
+  margin: 10px 4px;
+  padding: 8px 12px;
+  border: 2px dashed color-mix(in srgb, var(--bone-dim) 70%, transparent);
+  border-radius: 10px;
+  background: none;
+  color: var(--bone-dim);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.placeholder.big {
+  /* Sam tekst ne smije proširiti radni stol, pa širinu određuje samo min-width. */
+  width: 0;
+  min-width: 100%;
+  min-height: 140px;
+  margin: 0;
+  padding: 22px 24px;
+  font-size: 15px;
+  text-align: center;
+}
+.placeholder.selected,
+.placeholder.hot {
+  border-color: var(--sun);
+  background: color-mix(in srgb, var(--sun) 16%, transparent);
+}
+
+/* Kopija bloka koja prati pokazivač. */
+.ghost {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ traka s blokovima */
+
+.palette {
+  position: relative;
+  flex: none;
+  background: var(--dusk-deep);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.palette-blocks {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 12px 10px;
+  scrollbar-width: none;
+  /* Vodoravni pokret pomiče traku, a okomiti izvlači blok (vidi drag.ts). */
+  touch-action: pan-x;
+}
+.palette-block {
+  flex: none;
+}
+.trash {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.trash .icon {
+  font-size: 24px;
+}
+.deleting .trash {
+  display: flex;
+}
+
+/* ------------------------------------------------------------ odabir uvjeta */
+
+.condition-dialog {
+  width: min(420px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 20px 20px 12px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--dusk-raised);
+  color: var(--bone);
+}
+.condition-dialog::backdrop {
+  background: var(--scrim);
+}
+.condition-dialog h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.condition {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--dusk);
+  text-align: left;
+  cursor: pointer;
+}
+.condition[aria-current] {
+  border-color: var(--sun);
+}
+.condition:hover,
+.condition:active {
+  background: var(--dusk-line);
+}
+.condition:focus-visible {
+  outline-color: var(--bone);
+}
+.condition strong {
+  display: block;
+  font-weight: 700;
+}
+.condition span {
+  color: var(--bone-dim);
+  font-size: 13px;
+}
+.condition:hover span,
+.condition:active span {
+  color: var(--bone);
+}

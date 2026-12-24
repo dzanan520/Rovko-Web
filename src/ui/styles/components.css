@@ -1,0 +1,46 @@
+/* Gumbi i ikone koje koristi više ekrana (u Android verziji: themes.xml i drawable/bg_*). */
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dusk-raised);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.chip-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dusk-deep);
+  color: var(--bone-dim);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.icon-button:active,
+.chip-button:active {
+  background: var(--dusk-line);
+}
+
+@media (hover: hover) {
+  .icon-button:hover {
+    background: var(--dusk-line);
+  }
+  .chip-button:hover {
+    color: var(--bone);
+  }
+}
