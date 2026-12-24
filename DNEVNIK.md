@@ -186,3 +186,19 @@
 **Otvoreno**
 
 - Objava na GitHub Pages, a zatim provjera na pravom Androidu i iPhoneu.
+
+## Objava
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- Igra je objavljena na https://dzanan520.github.io/Rovko-Web/. Nakon svakog pusha na `main` testovi i objava pokreću se sami.
+
+**Provjereno**
+
+- Na objavljenoj adresi: prva misija u Chromeu i Firefoxu, spremanje napretka i rad bez mreže u Chromeu.
+
+**Otvoreno**
+
+- Pravi Android i iPhone: zvuk, povlačenje blokova i dodavanje na početni zaslon.

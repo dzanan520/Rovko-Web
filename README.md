@@ -3,6 +3,8 @@
 Web verzija Android igre Rovko. Igrač slaže program od blokova, a rover ga izvodi na karti Marsa.
 Napisano u TypeScriptu, bez UI biblioteka. Za razvoj služe Vite i Vitest.
 
+Igra: https://dzanan520.github.io/Rovko-Web/
+
 | Naredba | Što radi |
 |---|---|
 | `npm install` | instalira alate (prvi put) |
