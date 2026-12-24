@@ -139,6 +139,7 @@
 - Blokovi i ruta misija računaju se u običnoj veličini i povećavaju zajedno s ostatkom (`uiScale` u `canvas.ts`).
 - Upute na velikom ekranu imaju tri stupca, a tekst spominje i miš.
 - Naslovni ekran i ploče poglavlja: posljednja riječ više ne ostaje sama u retku.
+- Tri poruke u igri razlikuju se od Android verzije: umjesto „Dodirni” piše „Odaberi”, jer se igra i mišem.
 
 **Što sam napisao ja**
 

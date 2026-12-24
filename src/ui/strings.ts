@@ -43,13 +43,13 @@ export const strings = {
   moveDown: 'Pomakni blok dolje',
   deleteBlock: 'Obriši označeni blok',
 
-  hintEmptyProgram: 'Program je prazan. Dodirni blok u traci na dnu.',
+  hintEmptyProgram: 'Program je prazan. Odaberi blok u traci na dnu.',
   hintF1Empty: 'F1 je prazna. Otvori karticu F1 i složi što funkcija radi.',
   hintLimit: (max: number) => `U ovoj misiji možeš koristiti najviše ${max} blokova.`,
-  hintClearConfirm: 'Dodirni Očisti još jednom i svi blokovi na ovoj kartici će nestati.',
+  hintClearConfirm: 'Odaberi Očisti još jednom i svi blokovi na ovoj kartici će nestati.',
   hintRunning: 'Program se izvodi. Zaustavi ga da bi mijenjao blokove.',
   trashLabel: 'Pusti blok ovdje i bit će obrisan',
-  editorEmpty: 'Ovdje slažeš program. Dodirni blok u traci ispod ili ga dovuci ovamo.',
+  editorEmpty: 'Ovdje slažeš program. Odaberi blok u traci ispod ili ga dovuci ovamo.',
   editorEmptyF1: 'Ovdje slažeš funkciju F1. Pozivaš je blokom F1 iz glavnog programa.',
   placeholderInside: 'Ubaci blokove ovdje',
 
