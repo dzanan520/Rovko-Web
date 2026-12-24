@@ -1,0 +1,551 @@
+{
+ "chapters": [
+  {
+   "title": "Prvi koraci",
+   "concept": "Naredbe se izvršavaju redom, jedna za drugom."
+  },
+  {
+   "title": "Ponavljanje",
+   "concept": "Blok Ponovi izvrši svoj sadržaj zadani broj puta."
+  },
+  {
+   "title": "Odluke",
+   "concept": "Blok Ako gleda okolinu i bira što će Rovko napraviti."
+  },
+  {
+   "title": "Dok ne stigneš",
+   "concept": "Blok Dok ponavlja sadržaj sve dok vrijedi uvjet."
+  },
+  {
+   "title": "Funkcije",
+   "concept": "F1 je tvoj vlastiti blok koji možeš pozvati bilo gdje."
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "chapter": 0,
+   "title": "Prva vožnja",
+   "brief": "Dovezi Rovka do baze. Slaži blokove Naprijed.",
+   "map": [
+    "#####",
+    "S...B",
+    "#####"
+   ],
+   "dir": "E",
+   "maxBlocks": 6,
+   "parBlocks": 4,
+   "parSteps": 4,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 2,
+   "chapter": 0,
+   "title": "Prvi zavoj",
+   "brief": "Baza je iza ugla. Okreni Rovka blokom Desno.",
+   "map": [
+    "S...",
+    "###.",
+    "###.",
+    "###B"
+   ],
+   "dir": "E",
+   "maxBlocks": 9,
+   "parBlocks": 7,
+   "parSteps": 7,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 3,
+   "chapter": 0,
+   "title": "Prvi uzorak",
+   "brief": "Stani na kristal, uzmi uzorak i tek onda idi u bazu.",
+   "map": [
+    "#####",
+    "S.*.B",
+    "#####"
+   ],
+   "dir": "E",
+   "maxBlocks": 7,
+   "parBlocks": 5,
+   "parSteps": 5,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK"
+   ],
+   "f1": false
+  },
+  {
+   "id": 4,
+   "chapter": 0,
+   "title": "Zaobilaznica",
+   "brief": "Stijena je na putu. Zaobiđi je odozgo i pokupi uzorak.",
+   "map": [
+    "..*...",
+    "S.#..B",
+    "##.###"
+   ],
+   "dir": "E",
+   "maxBlocks": 14,
+   "parBlocks": 12,
+   "parSteps": 12,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK"
+   ],
+   "f1": false
+  },
+  {
+   "id": 5,
+   "chapter": 1,
+   "title": "Dugi put",
+   "brief": "Imaš samo tri bloka. Ponovi radi isti posao više puta.",
+   "map": [
+    "#########",
+    "S.......B",
+    "#########"
+   ],
+   "dir": "E",
+   "maxBlocks": 3,
+   "parBlocks": 2,
+   "parSteps": 8,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 6,
+   "chapter": 1,
+   "title": "Stube",
+   "brief": "Uzorak se ponavlja: naprijed, desno, naprijed, lijevo.",
+   "map": [
+    "S.####",
+    "#..###",
+    "##..##",
+    "###..#",
+    "####..",
+    "#####B"
+   ],
+   "dir": "E",
+   "maxBlocks": 6,
+   "parBlocks": 5,
+   "parSteps": 19,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 7,
+   "chapter": 1,
+   "title": "Niz kristala",
+   "brief": "Na svakom polju čeka uzorak. Složi petlju koja vozi i skuplja.",
+   "map": [
+    "######",
+    "S****B",
+    "######"
+   ],
+   "dir": "E",
+   "maxBlocks": 5,
+   "parBlocks": 4,
+   "parSteps": 9,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 8,
+   "chapter": 1,
+   "title": "Krug oko kratera",
+   "brief": "Petlja unutar petlje. Obiđi krug i pokupi sva tri uzorka.",
+   "map": [
+    "B...*",
+    ".OOO.",
+    ".O#O.",
+    ".OOO.",
+    "*...*"
+   ],
+   "dir": "E",
+   "maxBlocks": 6,
+   "parBlocks": 5,
+   "parSteps": 22,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT"
+   ],
+   "f1": false
+  },
+  {
+   "id": 9,
+   "chapter": 2,
+   "title": "Rasuti uzorci",
+   "brief": "Ne znaš gdje su uzorci? Pitaj: ako ima uzorka, uzmi ga.",
+   "map": [
+    "########",
+    "S.**.*.B",
+    "########"
+   ],
+   "dir": "E",
+   "maxBlocks": 5,
+   "parBlocks": 4,
+   "parSteps": 10,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 10,
+   "chapter": 2,
+   "title": "Žute oznake",
+   "brief": "Na žutoj oznaci skreni desno. Petlja i jedan uvjet su dovoljni.",
+   "map": [
+    "S....x",
+    "####..",
+    "####..",
+    "####..",
+    "####..",
+    "#B...x"
+   ],
+   "dir": "E",
+   "maxBlocks": 5,
+   "parBlocks": 5,
+   "parSteps": 16,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 11,
+   "chapter": 2,
+   "title": "Krateri na cesti",
+   "brief": "Ako je put slobodan, vozi. Inače zaobiđi krater gornjom stazom.",
+   "map": [
+    ".........",
+    "S.O..O..B",
+    "#########"
+   ],
+   "dir": "E",
+   "maxBlocks": 12,
+   "parBlocks": 11,
+   "parSteps": 20,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 12,
+   "chapter": 2,
+   "title": "Vijugava staza",
+   "brief": "Staza skreće i lijevo i desno. Neka Rovko sam provjeri kamo može.",
+   "map": [
+    "S..####",
+    "##.####",
+    "##...##",
+    "####.##",
+    "##...##",
+    "##.####",
+    "##....B"
+   ],
+   "dir": "E",
+   "maxBlocks": 8,
+   "parBlocks": 7,
+   "parSteps": 22,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 13,
+   "chapter": 3,
+   "title": "Do zida",
+   "brief": "Ne znaš koliko je daleko. Vozi dok je put slobodan.",
+   "map": [
+    "......B",
+    "..#....",
+    "......#",
+    ".#.....",
+    "S......"
+   ],
+   "dir": "N",
+   "maxBlocks": 5,
+   "parBlocks": 5,
+   "parSteps": 11,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE",
+    "WHILE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 14,
+   "chapter": 3,
+   "title": "Spirala",
+   "brief": "Četiri bloka za cijelu spiralu. Vozi dok nisi u bazi.",
+   "map": [
+    "S......",
+    "######.",
+    ".....#.",
+    ".###.#.",
+    ".#B..#.",
+    ".#####.",
+    "......."
+   ],
+   "dir": "E",
+   "maxBlocks": 4,
+   "parBlocks": 4,
+   "parSteps": 36,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE",
+    "WHILE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 15,
+   "chapter": 3,
+   "title": "Serpentina",
+   "brief": "Vozi kroz serpentinu i usput pokupi sve uzorke.",
+   "map": [
+    "S.*....",
+    "######.",
+    "..*....",
+    ".######",
+    "...*...",
+    "######.",
+    "B..*..."
+   ],
+   "dir": "E",
+   "maxBlocks": 9,
+   "parBlocks": 8,
+   "parSteps": 40,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE",
+    "WHILE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 16,
+   "chapter": 3,
+   "title": "Labirint",
+   "brief": "Pravilo desne ruke: drži se zida s desne strane i izaći ćeš.",
+   "map": [
+    "S.#...#",
+    "#.#.#.#",
+    "#...#..",
+    "###.###",
+    "#...#.B",
+    "#.#.#.#",
+    "#.#...#"
+   ],
+   "dir": "E",
+   "maxBlocks": 8,
+   "parBlocks": 7,
+   "parSteps": 34,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE",
+    "WHILE"
+   ],
+   "f1": false
+  },
+  {
+   "id": 17,
+   "chapter": 4,
+   "title": "Kristalna polja",
+   "brief": "Isti posao na tri mjesta. Spremi ga u F1 i pozovi ga triput.",
+   "map": [
+    "B###",
+    ".***",
+    ".###",
+    ".###",
+    ".***",
+    ".###",
+    ".***",
+    "S###"
+   ],
+   "dir": "N",
+   "maxBlocks": 20,
+   "parBlocks": 19,
+   "parSteps": 46,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "CALL"
+   ],
+   "f1": true
+  },
+  {
+   "id": 18,
+   "chapter": 4,
+   "title": "Džepovi",
+   "brief": "Uzorci su u džepovima s obje strane. F1 neka pokupi jedan džep.",
+   "map": [
+    "##*#*####",
+    "S.......B",
+    "###*#*###"
+   ],
+   "dir": "E",
+   "maxBlocks": 15,
+   "parBlocks": 15,
+   "parSteps": 36,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "IF",
+    "IFELSE",
+    "WHILE",
+    "CALL"
+   ],
+   "f1": true
+  },
+  {
+   "id": 19,
+   "chapter": 4,
+   "title": "Dvije strane",
+   "brief": "Redovi kristala lijevo i desno, na nepravilnim razmacima.",
+   "map": [
+    "##B##",
+    "##.##",
+    "**.##",
+    "##.##",
+    "##.**",
+    "##.##",
+    "**.##",
+    "##.##",
+    "##S##"
+   ],
+   "dir": "N",
+   "maxBlocks": 25,
+   "parBlocks": 24,
+   "parSteps": 38,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "REPEAT",
+    "CALL"
+   ],
+   "f1": true
+  },
+  {
+   "id": 20,
+   "chapter": 4,
+   "title": "Rekurzija",
+   "brief": "Nema petlji. F1 smije pozvati samu sebe: idi do kraja kraka i vrati se.",
+   "map": [
+    "#########",
+    "####*####",
+    "####.####",
+    "####.####",
+    "###*B...*",
+    "####.####",
+    "####.####",
+    "####.####",
+    "####*####"
+   ],
+   "dir": "N",
+   "maxBlocks": 14,
+   "parBlocks": 14,
+   "parSteps": 39,
+   "allowed": [
+    "FORWARD",
+    "LEFT",
+    "RIGHT",
+    "PICK",
+    "IFELSE",
+    "CALL"
+   ],
+   "f1": true
+  }
+ ]
+}

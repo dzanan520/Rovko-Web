@@ -1,0 +1,22 @@
+[
+ "main{F F F F}",
+ "main{F F F R F F F}",
+ "main{F F P F F}",
+ "main{F L F R F P F R F L F F}",
+ "main{rep(8){F}}",
+ "main{rep(5){F R F L}}",
+ "main{rep(4){F P} F}",
+ "main{rep(4){rep(4){F} P R}}",
+ "main{rep(7){F if(sample){P}}}",
+ "main{rep(9){rep(2){F if(mark){R}}}}",
+ "main{rep(6){if(free){F}else{L F R F F R F L}}}",
+ "main{rep(9){rep(9){if(free){F}else{if(left){L}else{R}}}}}",
+ "main{while(free){F} R while(free){F}}",
+ "main{while(nobase){if(free){F}else{R}}}",
+ "main{while(nobase){if(sample){P} if(free){F}else{if(left){L}else{R}}}}",
+ "main{while(nobase){if(right){R F}else{if(free){F}else{L}}}}",
+ "main{F C F F C F F F C F}f1{R rep(3){F P} L L rep(3){F} R}",
+ "main{while(nobase){F if(left){L C L} if(right){R C R}}}f1{F P L L F}",
+ "main{F F L C L F F R C R F F L C L F F}f1{rep(2){F P} L L rep(2){F}}",
+ "main{C L C L C L C}f1{if(free){F C F}else{P L L}}"
+]
