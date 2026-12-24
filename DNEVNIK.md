@@ -101,3 +101,30 @@
 
 - Pokretanje programa čeka interpreter. Ekran igre je zato isproban samo s ravnim nizom naredbi.
 - Firefox, Safari i pravi mobitel nisu isprobani, a zvuk nije preslušan.
+
+## Faza 5: rad bez interneta i priprema za objavu
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- Ikona aplikacije iz Android verzije (`ic_launcher`) u veličinama za računalo, Android i iPhone.
+- `manifest.webmanifest`: igra se može instalirati i otvara se bez trake preglednika.
+- `sw.js`: pri prvom posjetu sprema cijelu igru, pa ona radi i bez interneta. Popis datoteka i oznaku verzije upisuje `vite.config.ts` pri buildu.
+- `.github/workflows/objava.yml`: testovi, build i objava na GitHub Pages.
+- Položen mobitel: izrez za kameru ne prekriva sadržaj.
+
+**Što sam napisao ja**
+
+- `src/engine/Interpreter.ts`: u izradi.
+
+**Provjereno**
+
+- Chrome i Firefox: igra radi s ugašenim poslužiteljem, nova verzija zamijeni staru, a napredak ostaje.
+- Firefox: svi ekrani i tijek jedne misije.
+
+**Otvoreno**
+
+- Igra još nije objavljena. Objava čeka interpreter jer testovi bez njega ne prolaze.
+- Nisu isprobani Safari, pravi mobitel, instalacija na početni zaslon ni sama objava.
+- Zvuk nije preslušan.

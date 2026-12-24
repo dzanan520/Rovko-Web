@@ -34,6 +34,18 @@
 
 :root {
   color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Položen mobitel: izrez za kameru ne smije prekriti sadržaj. */
+main {
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+/* Dva brza dodira na iPhoneu inače povećaju stranicu. */
+button,
+.face {
+  touch-action: manipulation;
 }
 
 body {
