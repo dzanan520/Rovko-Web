@@ -167,3 +167,22 @@
 **Otvoreno**
 
 - Igra još nije objavljena. Testovi više ne koče objavu.
+
+## Završna provjera
+
+### 24. 12. 2026.
+
+**Ispravljena greška**
+
+- Pri brzini 3× istaknuti blok u dugim programima na mobitelu nije uvijek bio vidljiv. Editor sada odmah prati blok koji se izvodi.
+
+**Provjereno**
+
+- Svih 20 misija u Firefoxu i u Chromeu na veličini mobitela (360 × 740).
+- Prva misija samo tipkovnicom.
+- Kontrast teksta na popisu misija, u igri i u uputama.
+- Čista instalacija, testovi i build, isto kao pri objavi.
+
+**Otvoreno**
+
+- Objava na GitHub Pages, a zatim provjera na pravom Androidu i iPhoneu.

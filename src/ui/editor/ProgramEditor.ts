@@ -296,7 +296,8 @@ export class ProgramEditor {
     this.activeId = active?.id ?? null;
     this.rounds = new Map(containers.map((c) => [c.block.id, c.round]));
     this.applyStates();
-    if (active) this.scrollTo(this.views.get(active.id)?.button);
+    // Bez glatkog pomicanja jer je program pri brzini 3× brži od njega.
+    if (active) this.scrollTo(this.views.get(active.id)?.button, false);
   }
 
   showError(block: Block): void {
@@ -360,11 +361,11 @@ export class ProgramEditor {
     return round ? strings.repeatRound(round, block.count) : strings.repeatTimes(block.count);
   }
 
-  private scrollTo(element: HTMLElement | undefined): void {
+  private scrollTo(element: HTMLElement | undefined, smooth = true): void {
     element?.scrollIntoView({
       block: 'nearest',
       inline: 'nearest',
-      behavior: reducedMotion() ? 'auto' : 'smooth',
+      behavior: smooth && !reducedMotion() ? 'smooth' : 'auto',
     });
   }
 
