@@ -13,6 +13,11 @@ export function fitCanvas(
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
 }
 
+/** Koliko je sučelje povećano na velikom ekranu, npr. 1 ili 1.4 (vidi html u base.css). */
+export function uiScale(): number {
+  return parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
+}
+
 /** Vrijednost CSS varijable iz colors.css. Canvas ne poznaje CSS varijable. */
 export function cssColor(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();

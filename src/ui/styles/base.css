@@ -32,6 +32,30 @@
   box-sizing: border-box;
 }
 
+/*
+ * Sve mjere su u rem, a 1rem je 10 px: 1.5rem = 15 px. Na velikim ekranima raste samo ova
+ * vrijednost, pa se zajedno s njom povećaju i tekst, i gumbi, i blokovi. Visine su odabrane
+ * tako da svih pet redova misija i dalje stane na jedan ekran.
+ */
+html {
+  font-size: 10px;
+}
+@media (min-width: 1600px) and (min-height: 890px) {
+  html {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 1900px) and (min-height: 1000px) {
+  html {
+    font-size: 14px;
+  }
+}
+@media (min-width: 2400px) and (min-height: 1140px) {
+  html {
+    font-size: 16px;
+  }
+}
+
 :root {
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
@@ -52,7 +76,7 @@ body {
   margin: 0;
   background: var(--dusk);
   color: var(--bone);
-  font: 500 16px/1.3 'Bricolage Grotesque', sans-serif;
+  font: 500 1.6rem/1.3 'Bricolage Grotesque', sans-serif;
 }
 
 button,
@@ -66,8 +90,8 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 2px;
+  outline: 0.3rem solid var(--sun);
+  outline-offset: 0.2rem;
 }
 
 h1,

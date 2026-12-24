@@ -1,6 +1,6 @@
 import { CONDS } from '../../engine/Cond';
 import type { App } from '../App';
-import { fitCanvas } from '../canvas';
+import { fitCanvas, uiScale } from '../canvas';
 import { box, iconButton, textElement } from '../controls';
 import { SHAPES } from '../editor/blockShape';
 import { blockIcon, createFace, PALETTE_ORDER, paletteLabel, setBlockColor } from '../editor/blockView';
@@ -32,25 +32,26 @@ export class HelpScreen implements Screen {
             legend(help.sample, (p) => p.crystal(mid, mid, s)),
             legend(help.mark, (p) => p.mark(mid, mid, s)),
             legend(help.base, (p) => p.base(mid, mid, s, 2))),
-          ...section(help.buildTitle, textElement('p', '', help.build)),
-          ...section(help.keyboardTitle, textElement('p', '', help.keyboard)),
-          ...section(help.starsTitle, textElement('p', '', help.stars))),
+          ...section(help.buildTitle, textElement('p', '', help.build))),
         box('help-column',
-          ...section(help.blocksTitle, ...PALETTE_ORDER.flatMap((type) => {
+          ...section(help.blocksTitle, ...PALETTE_ORDER.map((type) => {
             const face = createFace(SHAPES.block, 'help-block');
             setBlockColor(face, type);
             const label = textElement('span', 'block-button');
             label.append(blockIcon(type), paletteLabel(type));
             face.append(label);
-            return [face, textElement('p', 'help-note', help.blocks[type])];
-          })),
+            return box('help-item', face, textElement('p', 'help-note', help.blocks[type]));
+          }))),
+        box('help-column',
           ...section(help.conditionsTitle, ...CONDS.flatMap((cond) => {
             const { label, desc } = strings.conds[cond];
             return [
               textElement('h3', '', `${strings.blocks.IF} ${label}`),
               textElement('p', 'help-note', desc),
             ];
-          })))));
+          })),
+          ...section(help.starsTitle, textElement('p', '', help.stars)),
+          ...section(help.keyboardTitle, textElement('p', '', help.keyboard)))));
   }
 }
 
@@ -64,7 +65,7 @@ function legend(text: string, draw: (painter: MapPainter) => void): HTMLElement 
   canvas.className = 'legend-icon';
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d')!;
-  fitCanvas(context, LEGEND_SIZE, LEGEND_SIZE);
+  fitCanvas(context, LEGEND_SIZE, LEGEND_SIZE, devicePixelRatio * uiScale());
   const painter = new MapPainter(context);
   // Broj na bazi crta se slovima koja se možda još učitavaju.
   document.fonts.ready.then(() => draw(painter));

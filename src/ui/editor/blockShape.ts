@@ -1,3 +1,5 @@
+import { uiScale } from '../canvas';
+
 /** Mjere bloka u pikselima, iste kao BlockDrawable.Dims u Android verziji. */
 const TAB = 6;
 const NOTCH_X = 14;
@@ -70,8 +72,12 @@ export function createShape(options: ShapeOptions): SVGSVGElement {
     </svg>`;
   const svg = template.content.querySelector('svg')!;
   new ResizeObserver(([entry]) => {
-    const { width, height } = entry.contentRect;
-    if (width === 0) return;
+    if (entry.contentRect.width === 0) return;
+    // Obris se crta u običnoj veličini, a viewBox ga poveća zajedno s ostatkom sučelja.
+    const scale = uiScale();
+    const width = entry.contentRect.width / scale;
+    const height = entry.contentRect.height / scale;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const d = blockPath(width, height, options);
     for (const path of svg.querySelectorAll('path')) path.setAttribute('d', d);
   }).observe(svg);

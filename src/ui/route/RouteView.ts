@@ -1,6 +1,6 @@
 import type { MissionStatus } from '../../data/missions';
 import type { Chapter } from '../../engine/LevelPack';
-import { fitCanvas, seededRandom, withAlpha } from '../canvas';
+import { fitCanvas, seededRandom, uiScale, withAlpha } from '../canvas';
 import { box, textElement } from '../controls';
 import { icon } from '../icons';
 import { MapPainter } from '../map/MapPainter';
@@ -76,19 +76,21 @@ export class RouteView {
 
   /** Raspoređuje misije i crta rutu. Poziva se i kad se promijeni veličina prozora. */
   layout(): void {
-    const width = this.element.clientWidth;
-    const available = this.element.parentElement?.clientHeight ?? 0;
+    // Raspored se računa u običnoj veličini, a rem ga poveća na velikim ekranima.
+    const scale = uiScale();
+    const width = this.element.clientWidth / scale;
+    const available = (this.element.parentElement?.clientHeight ?? 0) / scale;
     if (width === 0) return;
     const layout = routeLayout(this.missions.map((m) => m.level.chapter), width, available);
 
-    this.element.style.height = `${layout.height}px`;
+    this.element.style.height = rem(layout.height);
     this.signs.forEach((sign, i) => {
       const { x, y, width: w, height: h } = layout.signs[i];
-      sign.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+      sign.style.cssText = `left:${rem(x)};top:${rem(y)};width:${rem(w)};height:${rem(h)}`;
     });
     this.nodes.forEach((node, i) => {
       const { x, y } = layout.nodes[i];
-      node.style.cssText = `left:${x - NODE_RADIUS}px;top:${y - NODE_RADIUS}px`;
+      node.style.cssText = `left:${rem(x - NODE_RADIUS)};top:${rem(y - NODE_RADIUS)}`;
     });
     this.draw(width, layout);
   }
@@ -103,7 +105,7 @@ export class RouteView {
   private draw(width: number, layout: RouteLayout): void {
     const { context: c, painter } = this;
     // Ruta je na mobitelu vrlo visoka, pa je oštrina ograničena da slika ne zauzme previše memorije.
-    fitCanvas(c, width, layout.height, Math.min(devicePixelRatio, 2));
+    fitCanvas(c, width, layout.height, Math.min(devicePixelRatio, 2) * uiScale());
     c.fillStyle = painter.colors.ground;
     c.fillRect(0, 0, width, layout.height);
     this.drawDecor(width, layout);
@@ -143,6 +145,7 @@ export class RouteView {
     const { painter } = this;
     const random = seededRandom(42);
     const route = layout.segments.flatMap((s) => [0, 0.25, 0.5, 0.75, 1].map((t) => pointOn(s, t)));
+    if (this.current) route.push(layout.roverAt(this.missions.indexOf(this.current)));
     const step = 72;
     let seed = 0;
     for (let top = 0; top < layout.height; top += step) {
@@ -162,4 +165,8 @@ export class RouteView {
       }
     }
   }
+}
+
+function rem(pixels: number): string {
+  return `${pixels / 10}rem`;
 }

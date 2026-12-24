@@ -1,5 +1,5 @@
 .help-screen {
-  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  padding-bottom: calc(3.2rem + env(safe-area-inset-bottom));
 }
 .help-screen .top-bar {
   position: sticky;
@@ -8,50 +8,51 @@
   background: var(--dusk);
 }
 .help-columns {
-  max-width: 1160px;
+  max-width: 116rem;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 2rem;
 }
 .help-column h2 {
-  margin-top: 28px;
-  font-size: 22px;
+  margin-top: 2.8rem;
+  font-size: 2.2rem;
   font-weight: 800;
 }
 .help-column p {
   max-width: 65ch;
-  margin-top: 8px;
+  margin-top: 0.8rem;
+  text-wrap: pretty;
 }
 .help-column h3 {
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: 1.2rem;
+  font-size: 1.6rem;
   font-weight: 700;
 }
 .help-column .help-note {
-  margin-top: 2px;
+  margin-top: 0.2rem;
   color: var(--bone-dim);
-  font-size: 15px;
+  font-size: 1.5rem;
 }
 .help-block {
   width: max-content;
-  margin-top: 14px;
+  margin-top: 1.4rem;
   cursor: default;
 }
 
 .legend {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 10px;
+  gap: 1.4rem;
+  margin-top: 1rem;
 }
 .legend p {
   margin: 0;
-  font-size: 15px;
+  font-size: 1.5rem;
 }
 .legend-icon {
   flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 9px;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 0.9rem;
   background: var(--ground);
 }
 
@@ -59,7 +60,27 @@
   .help-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 72px;
-    padding: 0 40px;
+    column-gap: 7.2rem;
+    padding: 0 4rem;
+  }
+  /* Drugi stupac su blokovi, a prvi i treći dio stoje jedan ispod drugoga lijevo. */
+  .help-column:nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+/* Veliki ekran: tri stupca, a opis stoji pokraj bloka da stranica bude niža. */
+@media (min-width: 1600px) {
+  .help-columns {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 5.6rem;
+    max-width: none;
+  }
+  .help-column:nth-child(2) {
+    grid-area: auto;
+  }
+  .help-item {
+    display: grid;
+    grid-template-columns: 16.5rem 1fr;
+    align-items: center;
   }
 }

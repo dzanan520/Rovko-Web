@@ -65,7 +65,7 @@ function verticalRoute(chapters: number[], width: number): RouteLayout {
 function rowRoute(chapters: number[], width: number, minHeight: number): RouteLayout {
   const rows = [...new Set(chapters)];
   const margin = 24;
-  const rowHeight = Math.max(136, (minHeight - 2 * margin) / rows.length);
+  const rowHeight = Math.max(120, (minHeight - 2 * margin) / rows.length);
   const signWidth = Math.min(360, width * 0.3);
   const left = margin + signWidth + 100;
   const right = width - 110;

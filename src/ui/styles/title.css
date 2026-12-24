@@ -14,38 +14,39 @@
   flex-direction: column;
   align-items: flex-start;
   min-height: 100dvh;
-  padding: calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)) 28px;
+  padding: calc(1.2rem + env(safe-area-inset-top)) 2rem calc(2.4rem + env(safe-area-inset-bottom)) 2.8rem;
 }
 .title-top {
   align-self: flex-end;
 }
 .title-content .display {
-  margin-top: 8px;
+  margin-top: 0.8rem;
 }
 .tagline {
-  max-width: 290px;
-  margin-top: 10px;
+  max-width: 29rem;
+  margin-top: 1rem;
+  text-wrap: balance;
   color: var(--bone-dim);
-  font-size: 18px;
+  font-size: 1.8rem;
 }
 .title-content button.primary,
 .title-content button.ghost {
-  min-width: 200px;
+  min-width: 20rem;
 }
 .title-content button.primary {
-  margin-top: 36px;
-  font-size: 19px;
+  margin-top: 3.6rem;
+  font-size: 1.9rem;
 }
 .title-content button.ghost {
-  margin-top: 12px;
+  margin-top: 1.2rem;
 }
 .title-content .small {
-  max-width: 280px;
-  margin-top: 18px;
+  max-width: 28rem;
+  margin-top: 1.8rem;
 }
 .title-content .star-count {
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 2.4rem;
 }
 
 @media (min-width: 900px) and (min-height: 640px) {
@@ -54,10 +55,10 @@
   }
   .title-content .display {
     margin-top: 5vh;
-    font-size: clamp(110px, 11vw, 200px);
+    font-size: clamp(11rem, 11vw, 20rem);
   }
   .tagline {
-    max-width: 420px;
-    font-size: 22px;
+    max-width: none;
+    font-size: 2.2rem;
   }
 }

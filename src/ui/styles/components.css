@@ -1,25 +1,25 @@
 /* Tekst, gumbi i ikone koje koristi više ekrana (u Android verziji: themes.xml i drawable/bg_*). */
 
 .display {
-  font-size: 88px;
+  font-size: 8.8rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 .heading {
-  font-size: 30px;
+  font-size: 3rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 .subheading {
-  font-size: 20px;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
 }
 .small {
   color: var(--bone-dim);
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .icon {
@@ -32,8 +32,8 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 14px;
-  padding: calc(8px + env(safe-area-inset-top)) 16px 10px 12px;
+  gap: 1.4rem;
+  padding: calc(0.8rem + env(safe-area-inset-top)) 1.6rem 1rem 1.2rem;
 }
 
 /* Glavni gumb izgleda kao tipka igračke: donji rub se utisne kad ga pritisneš. */
@@ -42,36 +42,36 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 24px;
+  gap: 1rem;
+  min-height: 4.8rem;
+  padding: 0 2.4rem;
   border: 0;
-  border-radius: 999px;
-  font-size: 17px;
+  border-radius: 99.9rem;
+  font-size: 1.7rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
 .primary .icon,
 .ghost .icon {
-  font-size: 22px;
+  font-size: 2.2rem;
 }
 .primary {
-  margin-bottom: 5px;
+  margin-bottom: 0.5rem;
   background: var(--sun);
-  box-shadow: 0 5px 0 var(--sun-deep);
+  box-shadow: 0 0.5rem 0 var(--sun-deep);
   color: var(--ink);
 }
 .primary:active {
-  box-shadow: 0 2px 0 var(--sun-deep);
-  transform: translateY(3px);
+  box-shadow: 0 0.2rem 0 var(--sun-deep);
+  transform: translateY(0.3rem);
 }
 .primary:focus-visible {
   outline-color: var(--bone);
-  outline-offset: 3px;
+  outline-offset: 0.3rem;
 }
 .ghost {
-  border: 2px solid color-mix(in srgb, var(--bone) 55%, transparent);
+  border: 0.2rem solid color-mix(in srgb, var(--bone) 55%, transparent);
   background: none;
   color: var(--bone);
 }
@@ -84,25 +84,25 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 4.4rem;
+  height: 4.4rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--dusk-raised);
   color: var(--bone);
-  font-size: 24px;
+  font-size: 2.4rem;
   cursor: pointer;
 }
 
 .chip-button {
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 4rem;
+  padding: 0 1.4rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 99.9rem;
   background: var(--dusk-deep);
   color: var(--bone-dim);
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -128,25 +128,25 @@
 .star-count {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.8rem;
   font-weight: 700;
 }
 .star-count .icon {
   color: var(--sun);
-  font-size: 22px;
+  font-size: 2.2rem;
 }
 
 .toast {
   position: fixed;
   z-index: 20;
-  bottom: calc(28px + env(safe-area-inset-bottom));
+  bottom: calc(2.8rem + env(safe-area-inset-bottom));
   left: 50%;
   width: max-content;
-  max-width: calc(100vw - 32px);
-  padding: 12px 20px;
-  border-radius: 999px;
+  max-width: calc(100vw - 3.2rem);
+  padding: 1.2rem 2rem;
+  border-radius: 99.9rem;
   background: var(--dusk-deep);
-  font-size: 15px;
+  font-size: 1.5rem;
   text-align: center;
   transform: translateX(-50%);
   pointer-events: none;

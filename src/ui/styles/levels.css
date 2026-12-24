@@ -7,10 +7,10 @@
   flex: 1;
 }
 .star-chip {
-  padding: 8px 14px 8px 12px;
-  border-radius: 999px;
+  padding: 0.8rem 1.4rem 0.8rem 1.2rem;
+  border-radius: 99.9rem;
   background: var(--dusk-deep);
-  font-size: 15px;
+  font-size: 1.5rem;
   white-space: nowrap;
   user-select: none;
   -webkit-user-select: none;
@@ -18,15 +18,15 @@
 }
 @media (max-width: 400px) {
   .levels-screen .top-bar {
-    gap: 8px;
-    padding-right: 12px;
+    gap: 0.8rem;
+    padding-right: 1.2rem;
   }
   .levels-screen .heading {
-    font-size: 26px;
+    font-size: 2.6rem;
   }
   .star-chip {
-    gap: 6px;
-    font-size: 14px;
+    gap: 0.6rem;
+    font-size: 1.4rem;
   }
 }
 
@@ -51,74 +51,75 @@
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 18px;
-  border-radius: 18px;
+  gap: 1.6rem;
+  padding: 0 1.8rem;
+  border-radius: 1.8rem;
   background: var(--dusk);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--rock-dark) 35%, transparent);
+  box-shadow: 0.4rem 0.4rem 0 color-mix(in srgb, var(--rock-dark) 35%, transparent);
 }
 .sign-number {
-  min-width: 36px;
+  min-width: 3.6rem;
   color: var(--sun);
-  font-size: 44px;
+  font-size: 4.4rem;
   font-weight: 800;
   line-height: 1;
 }
 .sign h2 {
-  font-size: 20px;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.15;
 }
 .sign p {
-  margin-top: 4px;
+  margin-top: 0.4rem;
   color: var(--bone-dim);
-  font-size: 13px;
+  font-size: 1.3rem;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .node {
   position: absolute;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 6rem;
+  height: 6rem;
   padding: 0;
-  border: 3px solid var(--ink);
+  border: 0.3rem solid var(--ink);
   border-radius: 50%;
   background: var(--bone);
-  box-shadow: 2px 4px 0 color-mix(in srgb, var(--rock-dark) 27%, transparent);
+  box-shadow: 0.2rem 0.4rem 0 color-mix(in srgb, var(--rock-dark) 27%, transparent);
   color: var(--ink);
-  font-size: 21px;
+  font-size: 2.1rem;
   font-weight: 800;
   cursor: pointer;
 }
 .node:active {
-  transform: translateY(2px);
+  transform: translateY(0.2rem);
 }
 /* Žuti okvir na pijesku nije dovoljno vidljiv. */
 .node:focus-visible {
-  outline: 4px solid var(--ink);
-  outline-offset: 4px;
+  outline: 0.4rem solid var(--ink);
+  outline-offset: 0.4rem;
 }
 .node.solved {
   background: var(--dusk);
   color: var(--bone);
 }
 .node.locked {
-  border: 2px solid var(--rock);
+  border: 0.2rem solid var(--rock);
   background: var(--ground-out);
   color: var(--rock-dark);
   cursor: default;
 }
 .node.current {
-  border: 4px solid var(--sun);
-  outline-offset: 6px;
+  border: 0.4rem solid var(--sun);
+  outline-offset: 0.6rem;
 }
 .node.current::after {
   content: '';
   position: absolute;
-  inset: -8px;
-  border: 5px solid var(--sun);
+  inset: -0.8rem;
+  border: 0.5rem solid var(--sun);
   border-radius: 50%;
   animation: pulse 1.6s linear infinite;
   pointer-events: none;
@@ -137,17 +138,17 @@
 
 .node-stars {
   position: absolute;
-  top: calc(100% + 1px);
+  top: calc(100% + 0.1rem);
   display: flex;
-  gap: 1px;
+  gap: 0.1rem;
 }
 .node-stars .icon {
   color: color-mix(in srgb, var(--ground-dark) 55%, var(--ground));
-  font-size: 19px;
+  font-size: 1.9rem;
   overflow: visible;
 }
 .node-stars .icon:nth-child(2) {
-  margin-top: 2px;
+  margin-top: 0.2rem;
 }
 .node-stars .earned {
   color: var(--sun);

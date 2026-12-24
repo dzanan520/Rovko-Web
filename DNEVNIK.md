@@ -128,3 +128,22 @@
 - Igra još nije objavljena. Objava čeka interpreter jer testovi bez njega ne prolaze.
 - Nisu isprobani Safari, pravi mobitel, instalacija na početni zaslon ni sama objava.
 - Zvuk nije preslušan.
+
+## Dorada: veliki ekrani
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- Mjere u CSS-u su iz `px` prešle u `rem` (1rem = 10 px). Na velikim ekranima mijenja se samo veličina `rem`, pa se tekst, gumbi i blokovi povećaju za 25, 40 ili 60 %.
+- Blokovi i ruta misija računaju se u običnoj veličini i povećavaju zajedno s ostatkom (`uiScale` u `canvas.ts`).
+- Upute na velikom ekranu imaju tri stupca, a tekst spominje i miš.
+- Naslovni ekran i ploče poglavlja: posljednja riječ više ne ostaje sama u retku.
+
+**Što sam napisao ja**
+
+- `src/engine/Interpreter.ts`: u izradi.
+
+**Ispravljena greška**
+
+- Na ruti misija krater je mogao biti nacrtan ispod Rovka.
