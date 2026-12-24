@@ -305,7 +305,7 @@
 }
 
 /* Kopija bloka koja prati pokazivač. */
-.ghost {
+.dragged-copy {
   position: fixed;
   z-index: 10;
   pointer-events: none;

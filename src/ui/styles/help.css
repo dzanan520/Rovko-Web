@@ -1,0 +1,65 @@
+.help-screen {
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+.help-screen .top-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--dusk);
+}
+.help-columns {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.help-column h2 {
+  margin-top: 28px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.help-column p {
+  max-width: 65ch;
+  margin-top: 8px;
+}
+.help-column h3 {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.help-column .help-note {
+  margin-top: 2px;
+  color: var(--bone-dim);
+  font-size: 15px;
+}
+.help-block {
+  width: max-content;
+  margin-top: 14px;
+  cursor: default;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.legend p {
+  margin: 0;
+  font-size: 15px;
+}
+.legend-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: var(--ground);
+}
+
+@media (min-width: 900px) {
+  .help-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    padding: 0 40px;
+  }
+}

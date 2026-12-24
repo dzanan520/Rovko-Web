@@ -24,6 +24,10 @@ export function setBlockColor(element: HTMLElement, type: BlockType): void {
   element.style.setProperty('--block', `var(${STYLE[type].color})`);
 }
 
+export function blockIcon(type: BlockType): SVGElement {
+  return icon(STYLE[type].icon);
+}
+
 /** Dio bloka: element sa SVG pozadinom u obliku igračke. */
 export function createFace(shape: ShapeOptions, className: string): HTMLDivElement {
   const face = document.createElement('div');
@@ -37,7 +41,7 @@ export function createBlockButton(type: BlockType, label: string): HTMLButtonEle
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'block-button';
-  button.append(icon(STYLE[type].icon), label);
+  button.append(blockIcon(type), label);
   return button;
 }
 

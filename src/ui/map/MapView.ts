@@ -3,6 +3,7 @@ import { degrees } from '../../engine/Dir';
 import { type Level, TILE } from '../../engine/Level';
 import type { Outcome } from '../../engine/Outcome';
 import type { World } from '../../engine/World';
+import { fitCanvas } from '../canvas';
 import { animate, reducedMotion } from '../motion';
 import { MAP_FONT, MapPainter } from './MapPainter';
 
@@ -133,14 +134,6 @@ export class MapView {
     this.draw();
   }
 
-  /** Platno dobiva onoliko piksela koliko ih zaslon stvarno ima, inače bi slika bila mutna. */
-  private fitToScreen(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): void {
-    const ratio = devicePixelRatio;
-    canvas.width = Math.round(this.width * ratio);
-    canvas.height = Math.round(this.height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-
   private centerX(x: number): number {
     return this.left + (x + 0.5) * this.cell;
   }
@@ -161,8 +154,8 @@ export class MapView {
     this.left = (width - this.cell * level.width) / 2;
     this.top = (height - this.cell * level.height) / 2;
 
-    this.fitToScreen(this.canvas, this.context);
-    this.fitToScreen(this.terrain, this.terrainContext);
+    fitCanvas(this.context, width, height);
+    fitCanvas(this.terrainContext, width, height);
     const c = this.terrainContext;
     const painter = new MapPainter(c);
     const { cell, left, top } = this;

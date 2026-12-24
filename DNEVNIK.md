@@ -69,3 +69,35 @@
 
 - Pokretanje složenog programa čeka interpreter i fazu 4.
 - Firefox, Safari i pravi mobitel nisu isprobani.
+
+## Faza 4: ekrani, napredak i zvuk
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- `App`: prelazak među ekranima preko adrese (`#/misije`, `#/misija/5`, `#/upute`), pa rade tipke Natrag i Naprijed.
+- Naslovni ekran s Rovkom koji se doveze, prema klasi `TitleSceneView`.
+- Misije kao ruta po Marsu: na mobitelu okomita, na računalu jedan red za svako poglavlje. Otključavaju se redom.
+- Ekran igre: Pokreni i Zaustavi, Korak, brzina, vraćanje na početak, poruke o greškama i ploča s rezultatom.
+- Upute s legendom karte, blokovima i odlomkom o tipkovnici.
+- Zvukovi iz Android verzije. Spremaju se program, zvjezdice, brzina i zvuk.
+- Novi testovi: otključavanje misija, množina u porukama i raspored rute.
+
+**Što sam napisao ja**
+
+- `src/engine/Interpreter.ts`: u izradi.
+
+**Razlike prema Android verziji**
+
+- Program se sprema nakon svake promjene, a ne tek pri izlasku iz misije.
+- Položen mobitel ima kartu lijevo, a editor desno.
+
+**Ispravljena greška**
+
+- Gumb „Kako se igra” nije primao klik jer je imao istu CSS klasu kao sjena povučenog bloka.
+
+**Otvoreno**
+
+- Pokretanje programa čeka interpreter. Ekran igre je zato isproban samo s ravnim nizom naredbi.
+- Firefox, Safari i pravi mobitel nisu isprobani, a zvuk nije preslušan.

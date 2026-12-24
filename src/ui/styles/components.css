@@ -1,12 +1,88 @@
-/* Gumbi i ikone koje koristi više ekrana (u Android verziji: themes.xml i drawable/bg_*). */
+/* Tekst, gumbi i ikone koje koristi više ekrana (u Android verziji: themes.xml i drawable/bg_*). */
+
+.display {
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.heading {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.subheading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.small {
+  color: var(--bone-dim);
+  font-size: 14px;
+}
+
 .icon {
   flex: none;
   width: 1em;
   height: 1em;
 }
 
+.top-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 10px 12px;
+}
+
+/* Glavni gumb izgleda kao tipka igračke: donji rub se utisne kad ga pritisneš. */
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.primary .icon,
+.ghost .icon {
+  font-size: 22px;
+}
+.primary {
+  margin-bottom: 5px;
+  background: var(--sun);
+  box-shadow: 0 5px 0 var(--sun-deep);
+  color: var(--ink);
+}
+.primary:active {
+  box-shadow: 0 2px 0 var(--sun-deep);
+  transform: translateY(3px);
+}
+.primary:focus-visible {
+  outline-color: var(--bone);
+  outline-offset: 3px;
+}
+.ghost {
+  border: 2px solid color-mix(in srgb, var(--bone) 55%, transparent);
+  background: none;
+  color: var(--bone);
+}
+.ghost:active {
+  border-color: var(--bone);
+  background: color-mix(in srgb, var(--bone) 15%, transparent);
+}
+
 .icon-button {
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -14,6 +90,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--dusk-raised);
+  color: var(--bone);
   font-size: 24px;
   cursor: pointer;
 }
@@ -43,4 +120,37 @@
   .chip-button:hover {
     color: var(--bone);
   }
+  .ghost:hover {
+    border-color: var(--bone);
+  }
+}
+
+.star-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.star-count .icon {
+  color: var(--sun);
+  font-size: 22px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--dusk-deep);
+  font-size: 15px;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast:empty {
+  visibility: hidden;
 }

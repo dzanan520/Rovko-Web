@@ -2,6 +2,10 @@
 @import './components.css';
 @import './editor.css';
 @import './game.css';
+@import './title.css';
+@import './levels.css';
+@import './help.css';
+@import './result.css';
 
 @font-face {
   font-family: 'Bricolage Grotesque';
@@ -52,4 +56,16 @@ select {
 :focus-visible {
   outline: 3px solid var(--sun);
   outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Fokus na naslov postavlja kod pri promjeni ekrana, pa okvir nije potreban. */
+h1:focus {
+  outline: none;
 }

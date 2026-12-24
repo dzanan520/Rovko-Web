@@ -3,8 +3,10 @@ import type { BlockType } from '../../engine/BlockType';
 import type { Active } from '../../engine/Interpreter';
 import type { Level } from '../../engine/Level';
 import type { Program } from '../../engine/Program';
+import { iconButton, textButton } from '../controls';
 import { icon } from '../icons';
 import { reducedMotion } from '../motion';
+import { playSound } from '../sound';
 import { strings } from '../strings';
 import { SHAPES } from './blockShape';
 import { createBlockButton, createFace, PALETTE_ORDER, paletteLabel, setBlockColor } from './blockView';
@@ -65,7 +67,10 @@ export class EditorPanel implements EditorListener, DragHost {
     this.tools.append(
       iconButton('up', strings.moveUp, () => this.editor.moveSelected(-1)),
       iconButton('down', strings.moveDown, () => this.editor.moveSelected(1)),
-      iconButton('delete', strings.deleteBlock, () => this.editor.deleteSelected()),
+      iconButton('delete', strings.deleteBlock, () => {
+        playSound('tap');
+        this.editor.deleteSelected();
+      }),
     );
     this.tools.lastElementChild!.classList.add('danger');
 
@@ -146,6 +151,7 @@ export class EditorPanel implements EditorListener, DragHost {
   }
 
   private insert(type: BlockType): void {
+    playSound('tap', 0.5);
     if (this.editor.locked) this.onLockedTap();
     else if (this.model.insert(type)) this.editor.changed();
     else this.showLimit();
@@ -160,12 +166,14 @@ export class EditorPanel implements EditorListener, DragHost {
       this.clearArmed = true;
       return;
     }
+    playSound('tap');
     this.clearHint();
     this.model.clear();
     this.editor.changed();
   }
 
   private showLimit(): void {
+    playSound('error');
     this.hint(strings.hintLimit(this.model.maxBlocks));
     if (reducedMotion()) return;
     const shake = [0, 14, -12, 8, -5, 0].map((x) => ({ transform: `translateX(${x}px)` }));
@@ -238,8 +246,10 @@ export class EditorPanel implements EditorListener, DragHost {
     const target = this.editor.targetAt(x, y);
     const onPalette = this.palette.contains(document.elementFromPoint(x, y));
     if ('block' in payload) {
-      if (onPalette) this.model.delete(payload.block);
-      else if (target) this.model.dropExisting(payload.block, target.list, target.index);
+      if (onPalette) {
+        playSound('tap');
+        this.model.delete(payload.block);
+      } else if (target) this.model.dropExisting(payload.block, target.list, target.index);
       else return;
     } else {
       if (!target) return;
@@ -253,21 +263,4 @@ export class EditorPanel implements EditorListener, DragHost {
     this.palette.classList.remove('deleting');
     if ('block' in payload) this.editor.setDragged(payload.block, false);
   }
-}
-
-function textButton(label: string, className: string, onClick: () => void): HTMLButtonElement {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = className;
-  button.textContent = label;
-  button.addEventListener('click', onClick);
-  return button;
-}
-
-function iconButton(name: string, label: string, onClick: () => void): HTMLButtonElement {
-  const button = textButton('', 'icon-button', onClick);
-  button.ariaLabel = label;
-  button.title = label;
-  button.append(icon(name));
-  return button;
 }

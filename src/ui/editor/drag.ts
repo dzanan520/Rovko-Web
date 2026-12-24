@@ -103,7 +103,7 @@ export class DragController {
     press.element.setPointerCapture(press.pointerId);
     const box = press.element.getBoundingClientRect();
     const ghost = press.element.cloneNode(true) as HTMLElement;
-    ghost.classList.add('ghost');
+    ghost.classList.add('dragged-copy');
     ghost.style.cssText += `width:${box.width}px;height:${box.height}px;`
       + `left:${box.left - press.startX}px;top:${box.top - press.startY}px;`
       + `--block:${getComputedStyle(press.element).getPropertyValue('--block')}`;

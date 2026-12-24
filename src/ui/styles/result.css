@@ -1,0 +1,94 @@
+/* Ploča s rezultatom: na mobitelu dolazi s dna, a na računalu je u sredini. */
+.result-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto 0 0;
+  padding: 26px 24px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--dusk-raised);
+  color: var(--bone);
+  animation: slide-up 380ms cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+.result-dialog::backdrop {
+  background: var(--scrim);
+}
+.result-dialog > .small {
+  margin-top: 4px;
+}
+.result-dialog > button {
+  width: 100%;
+}
+.result-dialog > .primary {
+  margin-top: 24px;
+}
+.result-dialog > .ghost {
+  margin-top: 10px;
+}
+
+.result-stars {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+  font-size: 76px;
+}
+.result-star {
+  display: grid;
+  color: var(--dusk-line);
+}
+.result-star:nth-child(2) {
+  margin-top: -6px;
+}
+.result-star > * {
+  grid-area: 1 / 1;
+}
+.result-star > :nth-child(2) {
+  color: var(--sun);
+  filter: drop-shadow(0 4px 0 var(--sun-deep));
+  animation: star-in 400ms cubic-bezier(0.3, 1.9, 0.5, 1) backwards;
+}
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--bone-dim);
+  font-size: 15px;
+}
+.result-row .icon {
+  font-size: 22px;
+}
+.result-row.earned {
+  color: var(--bone);
+}
+.result-row.earned .icon {
+  color: var(--sun);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes star-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (min-width: 600px) {
+  .result-dialog {
+    width: 440px;
+    margin: auto;
+    padding: 28px;
+    border-radius: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-dialog,
+  .result-star > :nth-child(2) {
+    animation: none;
+  }
+}
