@@ -1,0 +1,50 @@
+/* Iste boje kao res/values/colors.xml u Android verziji. */
+:root {
+
+  /* Nebo marsovskog sumraka (na Marsu je zalazak sunca plav) */
+  --dusk: #1B2A44;
+  --dusk-deep: #142036;
+  --dusk-raised: #243758;
+  --dusk-line: #33496F;
+  --dusk-glow: #9CC6E8;
+
+  /* Tekst */
+  --bone: #F3E9DC;
+  --bone-dim: #A8B5CC;
+  --ink: #1B2A44;
+
+  /* Naglasci */
+  --sun: #FFD35C;
+  --sun-deep: #D9A62E;
+  --coral: #FF6B5A;
+  --coral-deep: #C9483A;
+  --mint: #7BE0C3;
+  --mint-deep: #3BA88A;
+
+  /* Tlo Marsa */
+  --ground: #E9A867;
+  --ground-alt: #E4A062;
+  --ground-out: #D99258;
+  --ground-dark: #B8743F;
+  --ground-night: #8E5640;
+  --hills-night: #5E3A33;
+  --rock: #8C4A32;
+  --rock-light: #AC6544;
+  --rock-dark: #5E2E1E;
+  --crater-rim: #F2BD86;
+  --crater-hole: #9A552E;
+
+  /* Rovko */
+  --panel-blue: #3F6FB5;
+  --panel-line: #7FA6DD;
+  --wheel: #2A2F3A;
+
+  /* Boje blokova (kao igračke) */
+  --block-move: #FF9F5A;
+  --block-pick: #7BE0C3;
+  --block-repeat: #F7A6C4;
+  --block-while: #C9B6FF;
+  --block-if: #8FD0FF;
+  --block-func: #F3E9DC;
+  --scrim: rgb(16 26 44 / 60%);
+}

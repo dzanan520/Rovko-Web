@@ -1,17 +1,55 @@
+import './ui/styles/base.css';
 import { LocalRepository } from './data/LocalRepository';
 import type { Repository } from './data/Repository';
+import type { ActionType } from './engine/BlockType';
+import { World } from './engine/World';
+import { MapView } from './ui/map/MapView';
 import { strings } from './ui/strings';
 
 const repository: Repository = new LocalRepository();
 
-// Privremeni prikaz za fazu 1: potvrđuje da se misije učitavaju. Ekrani dolaze u fazama 2 do 4.
+// Privremena proba karte za fazu 2: Rovko se vozi gumbima, bez programa i interpretera.
+// U fazi 4 zamjenjuju je pravi ekrani.
 const pack = await repository.loadLevels();
-const title = document.createElement('h1');
-title.textContent = `${strings.appName}: ${strings.levelsTitle}`;
-const list = document.createElement('ol');
-for (const level of pack.levels) {
-  const item = document.createElement('li');
-  item.textContent = level.title;
-  list.append(item);
+let world = new World(pack.levels[0]);
+let finished = false;
+let busy = false;
+const map = new MapView(world);
+
+function reset(): void {
+  world = new World(world.level);
+  finished = false;
+  busy = false;
+  map.reset(world);
 }
-document.querySelector('main')!.append(title, list);
+
+function act(action: ActionType): void {
+  if (busy || finished) return;
+  const outcome = world.act(action);
+  finished = outcome !== 'OK';
+  busy = true;
+  map.play(action, outcome, world, 480, () => { busy = false; });
+}
+
+function button(label: string, onClick: () => void): HTMLButtonElement {
+  const element = document.createElement('button');
+  element.textContent = label;
+  element.addEventListener('click', onClick);
+  return element;
+}
+
+const select = document.createElement('select');
+select.ariaLabel = strings.levelsTitle;
+for (const level of pack.levels) select.append(new Option(`${level.id}. ${level.title}`, String(level.id)));
+select.addEventListener('change', () => {
+  world = new World(pack.byId(Number(select.value))!);
+  reset();
+});
+
+const actions = Object.entries(strings.actions) as [ActionType, string][];
+document.querySelector('main')!.append(
+  select,
+  map.element,
+  ...actions.map(([action, label]) => button(label, () => act(action))),
+  button(strings.reset, reset),
+);
