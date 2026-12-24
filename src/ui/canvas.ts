@@ -13,9 +13,16 @@ export function fitCanvas(
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
 }
 
+let scale: number | null = null;
+
 /** Koliko je sučelje povećano na velikom ekranu, npr. 1 ili 1.4 (vidi html u base.css). */
 export function uiScale(): number {
-  return parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
+  if (scale === null) {
+    // Čitanje stila je sporo, a mjerilo se mijenja samo s veličinom prozora.
+    scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
+    window.addEventListener('resize', () => { scale = null; }, { once: true });
+  }
+  return scale;
 }
 
 /** Vrijednost CSS varijable iz colors.css. Canvas ne poznaje CSS varijable. */

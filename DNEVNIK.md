@@ -202,3 +202,25 @@
 **Otvoreno**
 
 - Pravi Android i iPhone: zvuk, povlačenje blokova i dodavanje na početni zaslon.
+
+## Glatkoća animacija
+
+### 24. 12. 2026.
+
+**Cilj:** najmanje 120 sličica u sekundi.
+
+**Što je napravljeno**
+
+- Tragovi završenih vožnji crtaju se jednom, na zasebno platno s tlom. Prije su se svi crtali iznova u svakoj sličici, pa su dugi programi postajali sve sporiji.
+- Mjerilo sučelja čita se jednom, a ne za svaki blok. Ponovno se čita kad se promijeni veličina prozora.
+- Natpis na petlji mijenja se samo kad je drukčiji, a Pokreni više ne vraća kartu dvaput na početak.
+
+**Izmjereno na kraju programa od 300 koraka**
+
+- Veličina mobitela, četiri puta usporen procesor: prije 117 i 125, sada 196 i 209 sličica u sekundi.
+- Veliki ekran (2560 px, 239 Hz): prije 174 do 234, sada 239 u tri od četiri mjerenja i 125 u jednom.
+
+**Otvoreno**
+
+- Kratki zastoji pri kliku na Pokreni, promjeni kartice i otvaranju rezultata na sporom mobitelu.
+- Mjerenje na pravom mobitelu.

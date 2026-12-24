@@ -55,6 +55,10 @@ export class MapView {
   private readonly painter = new MapPainter(this.context);
   private readonly terrain = document.createElement('canvas');
   private readonly terrainContext = this.terrain.getContext('2d')!;
+  /** Tlo s tragovima završenih vožnji, da se ne crtaju iznova u svakom kadru. */
+  private readonly ground = document.createElement('canvas');
+  private readonly groundContext = this.ground.getContext('2d')!;
+  private readonly groundPainter = new MapPainter(this.groundContext);
 
   private level: Level;
   private scene: Scene;
@@ -73,8 +77,9 @@ export class MapView {
     this.canvas.setAttribute('role', 'img');
     this.element.append(this.canvas);
     this.level = world.level;
+    this.canvas.setAttribute('aria-label', this.level.title);
+    this.element.style.setProperty('--aspect', `${this.level.width} / ${this.level.height}`);
     this.scene = startScene(world);
-    this.reset(world);
 
     new ResizeObserver(() => this.resize()).observe(this.element);
     // Broj u bazi se crta ponovno kad se font učita.
@@ -82,14 +87,11 @@ export class MapView {
     document.fonts.load(`800 20px ${MAP_FONT}`).then(redraw, redraw);
   }
 
-  /** Vraća kartu u početno stanje svijeta (iste ili nove misije). */
+  /** Vraća kartu u početno stanje svijeta iste misije. Tlo ostaje jer je njegovo crtanje sporo. */
   reset(world: World): void {
     this.cancel();
-    this.level = world.level;
     this.scene = startScene(world);
-    this.canvas.setAttribute('aria-label', this.level.title);
-    this.element.style.setProperty('--aspect', `${this.level.width} / ${this.level.height}`);
-    this.buildTerrain();
+    this.buildGround();
     this.draw();
   }
 
@@ -131,6 +133,7 @@ export class MapView {
     this.width = this.element.clientWidth;
     this.height = this.element.clientHeight;
     this.buildTerrain();
+    this.buildGround();
     this.draw();
   }
 
@@ -156,6 +159,7 @@ export class MapView {
 
     fitCanvas(this.context, width, height);
     fitCanvas(this.terrainContext, width, height);
+    fitCanvas(this.groundContext, width, height);
     const c = this.terrainContext;
     const painter = new MapPainter(c);
     const { cell, left, top } = this;
@@ -194,16 +198,22 @@ export class MapView {
     }
   }
 
+  private buildGround(): void {
+    if (this.cell === 0) return;
+    this.groundContext.drawImage(this.terrain, 0, 0, this.width, this.height);
+    for (const track of this.scene.tracks) this.drawTrack(this.groundPainter, track);
+  }
+
+  private drawTrack(painter: MapPainter, { x1, y1, x2, y2 }: Track): void {
+    painter.tracks(this.centerX(x1), this.centerY(y1), this.centerX(x2), this.centerY(y2), this.cell);
+  }
+
   private draw(): void {
     if (this.cell === 0) return;
     const { scene, painter, cell } = this;
     this.canvas.style.transform = scene.shake === 0 ? '' : `translateX(${scene.shake}px)`;
-    this.context.drawImage(this.terrain, 0, 0, this.width, this.height);
-
-    const tracks = scene.liveTrack ? [...scene.tracks, scene.liveTrack] : scene.tracks;
-    for (const t of tracks) {
-      painter.tracks(this.centerX(t.x1), this.centerY(t.y1), this.centerX(t.x2), this.centerY(t.y2), cell);
-    }
+    this.context.drawImage(this.ground, 0, 0, this.width, this.height);
+    if (scene.liveTrack) this.drawTrack(painter, scene.liveTrack);
 
     const { baseX, baseY } = this.level;
     painter.base(this.centerX(baseX), this.centerY(baseY), cell, scene.remaining, scene.basePulse);
@@ -343,7 +353,10 @@ export class MapView {
     const { scene } = this;
     scene.x = world.x;
     scene.y = world.y;
-    if (scene.liveTrack) scene.tracks.push(scene.liveTrack);
+    if (scene.liveTrack) {
+      scene.tracks.push(scene.liveTrack);
+      this.drawTrack(this.groundPainter, scene.liveTrack);
+    }
     scene.liveTrack = null;
     if (action === 'PICK') scene.crystals[world.y][world.x] = world.hasSample(world.x, world.y);
     scene.pick = null;

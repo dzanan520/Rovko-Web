@@ -344,11 +344,12 @@ export class ProgramEditor {
   private updateChips(list: Block[]): void {
     for (const block of list) {
       const chip = this.views.get(block.id)?.chip;
-      if (chip) {
-        const text = this.chipText(block);
+      const text = this.chipText(block);
+      const label = `${strings.blocks[block.type]} ${text}`;
+      if (chip && chip.ariaLabel !== label) {
         chip.replaceChildren(text);
         if (block.type !== 'REPEAT') chip.append(icon('chevron-down'));
-        chip.ariaLabel = `${strings.blocks[block.type]} ${text}`;
+        chip.ariaLabel = label;
       }
       this.updateChips(block.body);
       this.updateChips(block.elseBody);

@@ -121,9 +121,7 @@ export class GameScreen implements Screen, RunnerListener {
     this.editor.clearSelection();
     this.editor.setLocked(true);
     this.mapDirty = true;
-    const world = new World(this.level);
-    this.map.reset(world);
-    this.runner.start(this.program, world);
+    this.runner.start(this.program, new World(this.level)); // kartu je već vratio stop()
     return true;
   }
 
