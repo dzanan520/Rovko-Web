@@ -148,3 +148,22 @@
 **Ispravljena greška**
 
 - Na ruti misija krater je mogao biti nacrtan ispod Rovka.
+
+## Interpreter
+
+### 24. 12. 2026.
+
+**Što je napravljeno**
+
+- `src/engine/Interpreter.ts`: izvršavanje programa s vlastitim stogom okvira, prema klasi `Interpreter` iz Android verzije. Pokreni i Korak sada rade.
+- `docs/interpreter.md`: opis kako interpreter radi.
+
+**Provjereno**
+
+- Svih 145 testova prolazi.
+- U Chromeu svih 20 misija s referentnim rješenjima daje tri zvjezdice.
+- Na 6000 nasumičnih programa svaki korak je isti kao u Android verziji.
+
+**Otvoreno**
+
+- Igra još nije objavljena. Testovi više ne koče objavu.

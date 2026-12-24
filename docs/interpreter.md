@@ -1,4 +1,4 @@
-# Interpreter: što treba napisati
+# Interpreter: kako radi
 
 Datoteka: `src/engine/Interpreter.ts`. Testovi: `tests/interpreter.test.ts` i `tests/missions.test.ts`.
 
@@ -67,16 +67,27 @@ Pogledaj 2. poziv: ulazak u petlju i prva akcija u njoj dogodili su se u istom p
 
 **`activeContainers()`** vraća vlasnike okvira od vanjskog prema unutarnjem, bez glavnog programa.
 
-## Predloženi redoslijed
+## Gdje je što u kodu
 
-1. Dodaj polja koja klasi trebaju i `isFinished()`.
-2. Samo akcije, bez spremnika. Prolazi „ravno do baze”, sudari i krater.
-3. Ponovi, zatim Ako, zatim Dok.
-4. F1 i zaštite.
-5. `activeContainers()`.
+| Metoda | Što radi |
+|---|---|
+| `step()` | gleda okvir na vrhu stoga i ponavlja dok ne dođe do akcije, greške ili kraja |
+| `enter()` | ulazi u spremnik ili F1, odnosno stavlja novi okvir na stog |
+| `nextRound()` | na kraju liste odlučuje počinje li petlja novi krug |
+| `tooIdle()` | broji provjere bez akcije (zaštita `LOOP`) |
+| `result()` | pamti ishod kad program završi |
 
-Pokreni samo ove testove i ostavi ih da prate promjene:
+U `step()` su tri mogućnosti:
 
-    npx vitest tests/interpreter.test.ts
+1. U listi ima još blokova. Akcija se izvrši i `step()` završi, a u spremnik se uđe s `enter()`.
+2. Lista je gotova, a petlja ima novi krug: `pc` se vraća na 0.
+3. Lista je gotova i nema novog kruga: okvir se skida sa stoga, a nastavlja onaj ispod njega.
 
-Ako se testovi zamrznu, `step()` se vrti u beskonačnoj petlji. Prekini s Ctrl+C.
+`pc` se poveća prije nego što se blok izvrši. Zato okvir ispod već pokazuje na blok iza spremnika i
+nakon povratka se isti spremnik ne izvrši ponovno.
+
+## Testovi
+
+    npx vitest run tests/interpreter.test.ts tests/missions.test.ts
+
+Prvi testovi provjeravaju pojedina pravila, a drugi svih 20 misija s referentnim rješenjima.
